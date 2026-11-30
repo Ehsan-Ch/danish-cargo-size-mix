@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Danish Cargo Size Mix</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="data/size.js"></script><script defer src="model.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap nav"><strong>Danish Cargo Size Mix</strong><a href="https://github.com/Ehsan-Ch/danish-cargo-size-mix">GitHub ↗</a></div></header>
+<main class="wrap">
+  <section class="hero"><p class="eyebrow">STATISTICS DENMARK · SKIB21</p>
+    <h1>How has cargo vessel size changed?</h1>
+    <p>Compare cargo calls at major Danish ports and see how changes in vessel size and the mix of calls affected the average.</p>
+  </section>
+  <form class="filters" aria-label="Size comparison filters">
+    <label for="flag">Vessel registration<select id="flag"></select></label>
+    <label for="base">Base year<select id="base"></select></label>
+    <label for="target">Comparison year<select id="target"></select></label>
+    <button type="button" id="download">Download comparison ↓</button>
+  </form>
+  <section class="metrics" aria-label="Comparison summary" aria-live="polite">
+    <article><h2>Average size per call</h2><strong id="average"></strong><p id="year-note"></p></article>
+    <article><h2>Change in average size</h2><strong id="change"></strong><p id="change-note"></p></article>
+    <article><h2>Cargo vessel calls</h2><strong id="calls"></strong><p id="calls-note"></p></article>
+  </section>
+  <section class="panel">
+    <h2>What drove the change?</h2>
+    <p id="effect-note"></p>
+    <div id="effects"></div>
+  </section>
+  <section class="panel">
+    <h2>Calls and size by vessel type</h2>
+    <div class="scroll" role="region" aria-label="Vessel type comparison" tabindex="0">
+      <table><thead><tr><th scope="col">Vessel type</th><th scope="col" id="base-calls"></th><th scope="col" id="target-calls"></th><th scope="col" id="base-gt"></th><th scope="col" id="target-gt"></th></tr></thead><tbody id="types"></tbody></table>
+    </div>
+    <details><summary>View annual averages</summary><div class="scroll history" role="region" aria-label="Annual averages" tabindex="0">
+      <table><thead><tr><th scope="col">Year</th><th scope="col">All calls</th><th scope="col">All GT per call</th><th scope="col">Tanker GT per call</th><th scope="col">Dry cargo GT per call</th></tr></thead><tbody id="history"></tbody></table>
+    </div></details>
+  </section>
+  <footer>
+    <p>Gross tonnage (GT) describes the size of a vessel’s enclosed spaces. Repeated visits count as separate calls. Registration follows the vessel flag and regional groupings in the source.</p>
+    <p>The calculation splits the change for tankers and dry cargo vessels into changes in their average sizes and shares of calls. The residual reconciles those effects with the separately published total. Dashes indicate unavailable values.</p>
+    <a href="https://m.statbank.dk/TableInfo/SKIB21?lang=1">Statistics Denmark · Statbank SKIB21 ↗</a>
+  </footer>
+</main>
+</body>
+</html>
